@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using the results or the accompanying verification program."
+type: software
+title: "The Humphreys support conjecture in type A at every prime"
+authors:
+  - given-names: Qian
+    family-names: Peng
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - given-names: Peiwei
+    family-names: Wu
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+date-released: "2026-12-28"
+repository-code: "https://github.com/zxcipo753/humphreys-tilting-support-varieties-type-a-all-primes"
+abstract: >-
+  Standalone Python verification of finite cases of the support formula
+  for type A tilting modules. The computations compare Jordan types,
+  formal characters, affine Hecke coefficients and chain partitions.
+keywords:
+  - tilting modules
+  - support varieties
+  - affine Hecke algebras
+  - Frobenius kernels
+preferred-citation:
+  type: article
+  status: preprint
+  title: "The Humphreys support conjecture in type A at every prime"
+  authors:
+    - given-names: Qian
+      family-names: Peng
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+    - given-names: Peiwei
+      family-names: Wu
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+  year: 2026
+  month: 12
+  date-published: "2026-12-28"
+  url: "https://github.com/zxcipo753/humphreys-tilting-support-varieties-type-a-all-primes"

@@ -1,0 +1,1235 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={The Humphreys support conjecture in type A at every prime},
+  pdfauthor={Qian Peng and Peiwei Wu},
+  pdfsubject={Support varieties of tilting modules for the first Frobenius kernel}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\ch}{ch}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\MaxSpec}{MaxSpec}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Ncal}{\mathcal N}
+\newcommand{\Orb}{\mathcal O}
+\newcommand{\Alt}{\mathcal A}
+\newcommand{\Wf}{W_{\mathrm f}}
+\newcommand{\Cp}[1]{C_{#1}^{(p)}}
+\newcommand{\trp}{^{\mathsf t}}
+\newcommand{\dd}{\delta}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\newcommand{\hexagon}[1]{\href{https://hexagonmath.org/#1}{Hexagon~\mbox{\nolinkurl{#1}}}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+
+\title{The Humphreys support conjecture\\in type A at every prime}
+\author{Qian Peng\thanks{Corresponding author: \texttt{qianpeng@student.unimelb.edu.au}}
+  \and Peiwei Wu}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the self-extension support of every indecomposable tilting
+module for the first Frobenius kernel of a connected reductive group of
+type~A. For $\GL_n$ the Jordan partition of the dense orbit is the
+transpose of the chain partition of the shifted highest weight at spacing
+$p$. This proves Cooper's extension of the Humphreys conjecture for every
+prime, including $2$, and every singular highest weight.
+We construct right ideals in the integral affine Weyl group algebra
+that detect individual Jordan types. Fourier inversion on the residues of
+the shifted coordinates gives the detection criterion on singular faces.
+A large auxiliary prime rules out cancellation in positive sums of canonical
+basis elements. For the upper bound we construct a prefix of a reduced
+expression using a real face that need contain no integral weight.
+\end{abstract}
+
+\section{The support formula}\label{sec:intro}
+
+In 1997 Humphreys \cite[Hypothesis 12]{Hum} proposed that the support of an
+indecomposable tilting module could be read from the nilpotent orbit
+attached to an affine Weyl group cell. In type~A the orbit has a
+description in terms of disjoint chains of indices. This description still
+makes sense when the characteristic is so small that \emph{every} integral
+weight is singular. We prove that it gives the support throughout this
+range as well.
+
+\subsection{Support and partitions}
+Let $k$ be algebraically closed of characteristic $p>0$, let $G$ be a
+connected reductive group over $k$, and let $G_1$ be its first Frobenius
+kernel. Write $T_p(\lambda)$ for the indecomposable rational tilting module
+of dominant highest weight $\lambda$, with the group understood. We use
+self-extension support as a closed set. For a finite-dimensional rational
+module $M$, put $R=H^{2\bullet}(G_1,k)$ and
+\[
+ V_{G_1}(M)=\MaxSpec\bigl(R/\Ann_R\Ext^\bullet_{G_1}(M,M)\bigr),
+\]
+where the action is induced by tensoring extensions with $M$.
+By height-one rank detection \cite{FP,SFB}, we identify this space on
+points with a closed subset of
+\[
+ \Ncal_p(\mathfrak g)=\{X\in\mathfrak g\mid X^{[p]}=0\},
+ \qquad \mathfrak g=\Lie G.
+\]
+We suppress Frobenius twists on points. In this description $X$ belongs to
+the support if and only if $M$ is nonfree over $k[D]/(D^p)$ with $D$
+acting by $dM(X)$. Equivalently, some Jordan block has size strictly less
+than $p$. This includes $X=0$ for $M\ne0$ and applies in characteristic
+two. Using even cohomology in characteristic two gives the same underlying
+space since the square of each odd homogeneous class is even.
+
+For $\GL_n$ take $\lambda=(\lambda_1,\ldots,\lambda_n)\in\Z^n$ with
+$\lambda_1\ge\cdots\ge\lambda_n$. Set
+\[
+ \dd=\dd_n=(n-1,n-2,\ldots,0),\qquad b=\lambda+\dd .
+\]
+For $\SL_n$ choose any such lift. Adding a constant to all coordinates
+leaves the following construction unchanged.
+
+For a strictly decreasing real tuple $b$ and spacing $d>0$, a chain is
+a sequence $i_1<\cdots<i_s$ with $b_{i_a}-b_{i_{a+1}}\ge d$ at each
+step. Define $c_0=0$ and let $c_j=c_j(b,d)$ be the greatest number of
+indices covered by at most $j$ pairwise disjoint chains. Put
+\[
+ s(b,d)=(c_1,c_2-c_1,\ldots,c_n-c_{n-1}),\qquad
+ \rho(b,d)=s(b,d)\trp ,
+\]
+omitting zero parts. Superscript $\mathsf t$ denotes transposition of a
+partition. We label nilpotent orbits $\Orb_\pi$ by the \emph{rows} of
+their Jordan partitions, and write $\pi\unlhd\nu$ if
+$\sum_{a\le j}\pi_a\le\sum_{a\le j}\nu_a$ for every $j$, with zero padding.
+
+\begin{theorem}[Type A at every prime]\label{thm:main}
+For $G=\GL_n$ or $\SL_n$, every prime $p$ and every dominant integral
+weight $\lambda$, one has
+\begin{equation}\label{eq:main}
+ V_{G_1}(T_p(\lambda))=\overline{\Orb_{\rho(b,p)}} .
+\end{equation}
+For a matrix $X_\pi$ of Jordan type $\pi$ with $\pi_1\le p$, the
+equivalent membership criterion is
+\begin{equation}\label{eq:cap}
+ X_\pi\in V_{G_1}(T_p(\lambda))
+ \quad\Longleftrightarrow\quad
+ c_j(b,p)\le\sum_a\min(j,\pi_a)\quad(1\le j\le n).
+\end{equation}
+More generally, let all simple factors of $G$ have type~A and take a
+central isogeny $f:S\times\prod_i\SL_{n_i}\to G$ with $S$ a torus.
+Let $b^{(i)}$ be the shifted tuples for the restrictions of $f^*\lambda$
+to the special linear factors. Then
+\[
+ V_{G_1}(T_p(\lambda))=
+ df\left(\{0\}\times\prod_i\overline{\Orb_{\rho(b^{(i)},p)}}\right).
+\]
+The formula includes nonsmooth central kernels and all singular weights.
+\end{theorem}
+
+\subsection{Why the transpose occurs}
+Here are details that also fix the convention at equality in a chain.
+Split each index into an entrance and an exit joined by an arc of capacity
+one and reward one. From the exit at $i$ draw an arc to the entrance at
+$t$ if $i<t$ and $b_i-b_t\ge d$. Connect a source to all entrances and
+all exits to a sink, and allow a direct source-to-sink arc. All arcs other
+than the split arcs have capacity $n$ and reward zero. The network is
+acyclic, so the maximum reward of an integral flow of value $j$ is $c_j$.
+
+The real optimum is integral in value. Indeed, at a vertex incident to a
+fractional arc, integral net supply forces at least two such arcs.
+An undirected cycle of fractional arcs therefore exists whenever the flow
+is nonintegral. Perturb along it, with signs according to orientation, in
+the direction of nondecreasing reward until some arc first reaches an
+integer. Iteration gives an integral optimum. Averaging optimal flows of
+values $j-1$ and $j+1$ now gives $2c_j\ge c_{j-1}+c_{j+1}$. Thus $s$
+is a partition. Its prefix sums are the maxima of the corresponding
+prefix sums of chain decompositions, since unused indices may be added
+as singletons. Hence it is their least upper bound in dominance.
+
+In the terminology of \cite[\S4.2]{Har}, a positive subroot system in
+type~A is described by disjoint strings of indices. Its simple roots
+are the differences for consecutive indices in these strings. All its
+roots in the positive system meet the threshold precisely when those
+consecutive differences do. Thus the partition just obtained is the
+one in \cite[Definition 4.2.2]{Har}, including the weak inequality
+at distance $p$. Its transpose is the orbit label of the weight cell.
+Since transposition reverses dominance and the first $j$ columns of
+$\pi$ contain $\sum_a\min(j,\pi_a)$ boxes, the inequalities in
+\eqref{eq:cap} say $\pi\unlhd\rho(b,p)$. This is the Jordan orbit
+closure order \cite[Remark 4.1.2]{Har}. Each residue class of integral
+$b$ modulo $p$ is a chain, so $c_p=n$ and $\rho(b,p)_1\le p$.
+The entire closure in \eqref{eq:main} lies in the restricted cone.
+
+For example, at $\lambda=0$ write $n=ap+r$ with $0\le r<p$.
+Then $c_j=\min(j,p)a+\min(j,r)$, as one sees by packing consecutive
+groups of $p$ entries and a final group of $r$ entries. The orbit
+partition is $(p^a,r)$, omitting a zero remainder. At the Steinberg
+weight $(p-1)\dd$, one chain covers all indices, giving the zero orbit.
+
+\subsection{Scope and earlier work}
+The original conjecture concerned the dot orbit of zero for $p\ge h$,
+where $h$ denotes the Coxeter number. Cooper \cite{Coo} formulated the
+extension in type~A to arbitrary primes and established several cases,
+including characteristic two. The precise all-prime formulation is
+\cite[Conjecture 4.2.4]{Har}. Hardesty \cite[Theorem 1.4.1]{Har}
+proved the formula for $\SL_n$ when $p>n=h$ in our notation.
+For simply connected semisimple groups, Achar, Hardesty and Riche
+\cite[Theorem 1.1]{AHR} proved the lower inclusion for $p>h$ and
+equality for sufficiently large $p$. Achar and Hardesty
+\cite[Theorem 8.1 and Remark 8.2]{AH} proved the relative result for
+$p>h$, concerning the support of $H^\bullet(G_1,T)$.
+
+Two November 2026 preprints by Qiyue Tang on Hexagon
+\cite{TangSupport,TangScheme} announce the support and scheme-theoretic
+conjectures, respectively, under the hypothesis $p>h$ on every simple
+factor. Neither is used in the proof. Theorem~\ref{thm:main} resolves
+the closed-set self-extension question in type~A for every prime,
+including $p=h$ when prime, all $p<h$, and $p=2$, with no regularity
+restriction. We make no assertion about the defining ideals of the
+support schemes or higher Frobenius kernels.
+
+\subsection{Outline of the argument}
+When $p<n$ there are no $n$ distinct residues modulo $p$. Thus a
+regular integral block cannot serve as a starting point for translations.
+We use the all-characteristic character formula of Riche and Williamson
+\cite{RW} directly on each singular face. First we test characters on
+blocks of scaled roots of unity. Then we convert the vanishing of a
+whole family of tests to membership in a right ideal of $\Z[W]$.
+Two signs, one from an alternant and one from a stabilizer, cancel each
+other. This feature permits repeated residues even when $p$ divides
+the order of the stabilizer.
+
+Only after this conversion do we choose a large auxiliary prime.
+It gives a noncancellation statement for positive sums and supplies the
+known lower inclusion. For the opposite inclusion a failed inequality
+in \eqref{eq:cap} yields a real face and a length-additive prefix.
+The face forces vanishing for the prefix by a counting argument.
+The right ideal and noncancellation then give vanishing for the original
+element. Section~\ref{sec:groups} treats the central quotients,
+Section~\ref{sec:example} illustrates cancellation among Weyl terms,
+and the appendix describes independent finite checks.
+
+\section{Alcoves and the character formula}\label{sec:alcoves}
+
+We use the highest-weight classification of tilting modules and closure
+under direct summands and tensor products \cite[II.4, II.E]{Jan}.
+One elementary restriction fact will be useful throughout. The flag
+varieties for $\GL_n$ and $\SL_n$ agree, and the homogeneous line bundles
+restrict according to the weight map. Hence induced and Weyl modules
+restrict to their counterparts. An indecomposable $\GL_n$-tilting module
+has a single scalar character, since the central torus acts semisimply.
+Every invertible matrix over $k$ is a scalar times a special linear
+matrix. The two endomorphism algebras consequently agree, so the
+restriction is the indecomposable tilting module of the restricted
+highest weight. This argument applies also when $p\mid n$.
+
+\subsection{Dominant alcoves and face representatives}
+The case $n=1$ is immediate for a torus. Assume $n\ge2$ and write
+\[
+ W=S_n\ltimes\{d\in\Z^n\mid \textstyle\sum_i d_i=0\},
+ \qquad \Wf=S_n .
+\]
+Use input coordinates for translations. For $x=(\sigma,d)$ and level
+$L>0$, define $(x\cdot_L a)_{\sigma(i)}=a_i+L d_i$.
+Products act from right to left. At level one we often write $xa$.
+The fundamental alcove, with central direction left free, is
+\[
+ A=\{z\in\R^n\mid z_1>\cdots>z_n,\ z_1-z_n<1\}.
+\]
+Its finite simple reflections $s_i$ interchange $i$ and $i+1$ for
+$1\le i<n$. The reflection $s_0$ sends the outer pair $(z_1,z_n)$
+to $(z_n+1,z_1-1)$ at level one. Let $S$ be these simple reflections
+and $\ell$ the Coxeter length. For $n=2$ this is the infinite dihedral
+group. Write
+\[
+ W^+=\{w\in W\mid wA\text{ is in the dominant chamber}\}
+\]
+for the minimal representatives of $\Wf\backslash W$. For $w\in W^+$
+put $\rho_w=\rho(z,1)$ with $z\in wA$. The defining comparisons are
+constant on the alcove.
+
+For a strictly decreasing $z$, denote by $A(z)$ the alcove containing
+$z+\epsilon\dd$ for all sufficiently small $\epsilon>0$. For $i<t$ the
+floor of the corresponding difference there is $\lfloor z_i-z_t\rfloor$,
+including at integral differences. If $a\in L\overline A$, write
+$J\subset S$ for the walls through $a/L$, identifying a wall with its
+reflection. The stabilizer at level $L$ is the finite parabolic $W_J$.
+Set
+\[
+ D_J=\{w\in W^+\mid \ell(ws)<\ell(w)\text{ for all }s\in J\}.
+\]
+
+\begin{lemma}\label{lem:lift}
+The map $w\mapsto w\cdot_L a$ identifies $D_J$ with the strictly
+decreasing points in the orbit of $a$. For such a point $b$ its
+representative $w$ satisfies $wA=A(b/L)$ and $\rho_w=\rho(b,L)$.
+\end{lemma}
+
+\begin{proof}
+The alcoves incident to $b/L$ correspond to a right coset of $W_J$.
+If $b$ is strictly decreasing, they all lie in the dominant chamber.
+Every reflecting hyperplane through $b/L$ has equation $z_i-z_t=m$
+for $i<t$ and a positive integer $m$. The perturbation defining $A(b/L)$
+is on the far side of every such hyperplane from $A$. All other
+hyperplanes have the same separation status for every incident alcove.
+Counting separating hyperplanes therefore singles out the longest
+representative in the coset. It is characterized by the descents in $J$.
+Conversely, if a point in the closure of a dominant alcove lies on a
+finite chamber wall, reflecting that alcove in the wall increases length
+and stays in the same right coset. Its representative cannot be longest.
+The assertion on partitions follows from the floor convention.
+\end{proof}
+
+\subsection{The geometric basis}
+Normalize the Hecke algebra by $(H_s+v)(H_s-v^{-1})=0$. Write
+$\underline H_x$ and \({}^p\underline H_x\) for the ordinary and
+$p$-canonical elements. We use the geometric realization of the affine
+Hecke algebra in the character theorem \cite[\S8.3, Remark 8.6]{RW}.
+Let $C_x$ and $\Cp{x}$ denote their images at $v=1$ in $\Z[W]$.
+In particular $\Cp{s}=C_s=1+s$. For $F=\sum_x f_x x$ define
+\[
+ N_y(F)=\sum_{z\in\Wf}(-1)^{\ell(z)} f_{zy},\qquad y\in W^+ .
+\]
+These are the standard coefficients of the antispherical projection,
+which tensors on the left with the sign character of the finite algebra.
+
+We use the following properties of the geometric basis
+\cite[Proposition 4.2 and Lemma 4.3]{JW}. Both bases are unitriangular
+in Bruhat order. There are expansions
+\begin{equation}\label{eq:positive}
+ \Cp{x}=C_x+\sum_{y<x}m_{y,x} C_y,\qquad
+ \Cp{x}\Cp{z}=\sum_y b_{x,z}^y\Cp{y},
+ \qquad m_{y,x},b_{x,z}^y\in\Z_{\ge0}.
+\end{equation}
+Before specialization the coefficients are Laurent polynomials with
+nonnegative coefficients. A right descent $s$ of $x$ gives
+$\Cp{x}s=\Cp{x}$, and likewise for left descents and for $C_x$.
+Indeed the graded descent identity multiplies the basis element by
+$v+v^{-1}$ upon multiplication by $\underline H_s$. Finally, on any
+\emph{finite} set of indices, $C_x^{(q)}=C_x$ for every sufficiently
+large prime $q$.
+
+Geometrically, a parity summand of a Bott--Samelson object lifts over
+a complete discrete valuation ring by idempotent lifting. Its generic
+fibre decomposes into shifted intersection complexes, with the top
+stratum occurring once. This explains the first positivity in
+\eqref{eq:positive}, and convolution gives the second. At a descent
+one uses smooth pullback along the partial flag projection.
+For a fixed finite list of indices, choose reduced words and close under the
+finitely many shorter indices needed for triangular subtraction. As detailed
+in Appendix~\ref{app:verification}, the complementary-degree local intersection
+matrices~\eqref{eq:local} are integer matrices obtained after equivariant
+localization over $\mathbb{Q}$ (so Euler denominators are never reduced modulo
+a prime before localization) using an auxiliary geometric characteristic away
+from the coefficient primes. Retaining one nonzero maximal minor for every
+positive rational rank shows that all ranks coincide with their characteristic-zero
+values outside the prime divisors of the finite product of these minors, while
+all larger minors vanish identically; hence $C_x^{(q)}=C_x$ on the list for all
+sufficiently large primes $q$. We will apply this stability only after
+specifying the finite list.
+
+\subsection{Two inputs at different primes}
+For $b=\lambda+\dd$ choose the representative $a$ of its level-$p$
+orbit in $p\overline A$. It is integral. With $w\in D_J$ given by
+Lemma~\ref{lem:lift}, the Riche--Williamson character formula
+\cite[Theorem 8.9]{RW} reads
+\begin{equation}\label{eq:char}
+ \ch T_p(w\cdot_p a-\dd)
+   =\sum_{y\in D_J} N_y(\Cp{w})\,\chi_{y\cdot_p a-\dd},
+\end{equation}
+where $\chi_\mu$ denotes a Weyl character. The shift $\dd$ differs
+from the half-sum of positive roots by a central vector, which cancels
+from the dot action. Formula~\eqref{eq:char} holds for every $p$.
+
+To check the indices, write $w=t w_J$ and $y=u w_J$, with $w_J$ the
+longest element of $W_J$ and $t,u$ shortest in their respective right
+cosets. For $v'\in W_J$ all $uv'$ are left minimal by the incident
+alcove argument. Hence
+$\ell(zuv')=\ell(z)+\ell(u)+\ell(v')$ for $z\in\Wf$, and similarly
+for $t$. These are the strongly minimal indices of
+\cite[Theorem 2.6]{AR}. In that notation the multiplicity is
+\[
+ \sum_{z\in\Wf}(-1)^{\ell(z)}\,{}^p h_{zu w_J,t w_J}(1),
+\]
+where \({}^p h_{x,w}\) is the coefficient of $H_x$ in
+\({}^p\underline H_w\). This is exactly $N_y(\Cp{w})$. Both longest-element
+shifts are essential on a singular face.
+
+The only support bound we import is the following one at a sufficiently
+large auxiliary prime $q>n+1$. For $x\in W^+$ put
+$x\bullet_q0=x\cdot_q\dd-\dd$. Then
+\begin{equation}\label{eq:known}
+ \overline{\Orb_{\rho_x}}\subseteq
+ V_{(\GL_n)_1}\bigl(T_q(x\bullet_q0)\bigr).
+\end{equation}
+This follows from \cite[Proposition 7.2.2]{Har} or
+\cite[Theorem 1.1]{AHR}, using the cell convention above. Indeed
+$\dd/q\in A$. Restriction to $\SL_n$ preserves the tilting module as
+explained at the start of this section, and every nilpotent matrix has
+trace zero. We use \eqref{eq:known} only at this auxiliary prime.
+
+\section{Detecting Jordan types by characters}\label{sec:characters}
+
+Set $\theta=\pi/p$, $\xi=\exp(\mathrm i\theta)$ and $\zeta=\xi^2$,
+a primitive complex $p$th root of unity. Given a partition
+$\pi=(\pi_1,\ldots,\pi_m)$ of $n$ with $\pi_1\le p$, divide the variable
+slots into successive blocks $I_a$ of sizes $\pi_a$. Evaluate characters by
+\begin{equation}\label{eq:test}
+ X_j=t_a\zeta^{u_j}\quad(j\in I_a),\qquad
+ u_j\in\Z/p\Z,\qquad u_j\text{ distinct within each }I_a .
+\end{equation}
+The $t_a$ are independent indeterminates over $\C$. Every evaluation
+below is made on a formal character with integer coefficients.
+
+\begin{proposition}[Character detection]\label{prop:detect}
+For a tilting $\GL_n$-module $M$, some test \eqref{eq:test} of $\ch M$
+is a nonzero Laurent polynomial if and only if $X_\pi$ acts nonfreely
+on $M$ over $k[D]/(D^p)$. Vanishing in every test passes to each tilting
+summand.
+\end{proposition}
+
+\begin{proof}
+We first analyze a single block of size $d\le p$. Call a dominant
+weight $\mu$ of $\GL_d$ \emph{bottom} if
+\[
+ \mu_1-\mu_d+d-1<p .
+\]
+For $d=1$ all weights are bottom and the raising operator is zero. For $2\le d\le p$, a bottom weight
+has $\mu+\dd_d\in pA$ for the alcove in dimension $d$, so
+\eqref{eq:char} with $w=1$ gives $\ch T_p(\mu)=\chi_\mu$. Its dimension
+is prime to $p$ by the Weyl dimension formula. Each factor of the
+numerator and denominator lies between $1$ and $p-1$.
+
+Put
+$z_d=(\xi^{d-1},\xi^{d-3},\ldots,\xi^{1-d})$. These are allowed
+values in \eqref{eq:test} after setting the common scale to $\xi^{d-1}$.
+The alternant formula evaluated on the geometric progression gives
+\begin{equation}\label{eq:sine}
+ \chi_\mu(z_d)=\prod_{i<t}
+ \frac{\sin\bigl((\mu_i-\mu_t+t-i)\theta\bigr)}
+      {\sin\bigl((t-i)\theta\bigr)}>0
+\end{equation}
+for every bottom weight. Indeed, factoring the two Vandermonde
+determinants into differences of powers of $\xi$ leaves the displayed
+sine ratios. The centering cancels the common phases. The empty product
+is one. For $d=p$ the strict bottom condition permits just determinant
+twists, which also have value one.
+
+We claim that a non-bottom tilting character vanishes in \emph{every}
+one-block test. If two shifted coordinates agree modulo $p$, the same
+holds for every Weyl term of \eqref{eq:char}. Its numerator determinant
+has two proportional rows, while the denominator has distinct variables.
+Otherwise, write $\mu+\dd_d=w\cdot_p a$ with $a$ in the open fundamental
+alcove at level $p$. The stabilizer is trivial and $w\ne 1$.
+For $y=(\sigma,d')$ the numerator of the $y$-term becomes that of $a$
+times $\sgn(\sigma)$, since the translation contributes
+$t^{p\sum_i d'_i}=1$. Consequently the multiplier of the numerator of
+$a$ is
+\[
+ \sum_{y\in W^+}N_y(\Cp{w})\,\varepsilon(y)=\varepsilon(\Cp{w}),
+ \qquad \varepsilon(\sigma,d')=\sgn(\sigma),
+\]
+where $\varepsilon$ is extended linearly. The equality follows by
+expanding each finite left coset. Every simple reflection, including
+$s_0$, has sign $-1$. Right invariance at a descent of $w$ makes this
+integer equal to its own negative, hence zero.
+
+We next prove that a non-bottom factor is free for a regular nilpotent.
+For $2\le d\le p$ use $\SL_2\to\GL_d$ afforded by
+$\operatorname{Sym}^{d-1} k^2$. Its raising element acts by one Jordan
+block, since the nonzero coefficients $1,\ldots,d-1$ are units.
+This restriction preserves tiltings. Indeed, after a determinant twist
+any indecomposable tilting is a summand of the tensor product of exterior
+powers specified by the columns of its highest weight. The exterior
+powers are minuscule or one-dimensional, and the required top weight
+occurs once. On restriction, the natural module is the simple tilting
+of highest weight $d-1\le p-1$. Exterior powers of degree $r<p$
+split off tensor powers by antisymmetrization. The only remaining degree
+is $r=p=d$, which gives the determinant.
+
+For $\SL_2$, the indecomposable tiltings of weights $0,\ldots,p-2$
+have positive value at $(\xi,\xi^{-1})$ by \eqref{eq:sine}. Those of
+weights $m\ge p-1$ have value zero by the one-block calculation for
+the $\GL_2$ lift $(m,0)$. The latter modules are free on the raising
+element. In fact $T_p(m)$ is a summand of
+\[
+ T_p(p-1)\otimes T_p(m-p+1)
+\]
+by the multiplicity of the top weight, and the first factor has a
+single block of length $p$. A tensor with a free factor is free for the
+primitive action. On $k[t]/(t^p)\otimes U$ the substitution
+$t\mapsto t+D_U$ conjugates multiplication by $t$ to this action and
+has inverse $t\mapsto t-D_U$, since $D_U^p=0$. Direct summands of free
+modules over this local ring are free. Now $z_d$ is the image of
+$(\xi,\xi^{-1})$ on formal characters. The zero value for a non-bottom
+$\GL_d$-tilting excludes every small $\SL_2$ summand, proving the claim.
+
+Finally restrict $M$ to the block diagonal Levi $\prod_a\GL_{\pi_a}$.
+This restriction is tilting by the exterior-power decomposition of a
+direct sum. Its indecomposable summands are external products. A product
+with any non-bottom factor is free on the sum of the block operators
+and vanishes in all tests. An all-bottom product has dimension prime to
+$p$, hence is nonfree, and its character has strictly positive value at
+the simultaneous choice $(z_{\pi_1},\ldots,z_{\pi_m})$. This single
+specialization prevents cancellation among the nonfree summands and
+proves both assertions.
+\end{proof}
+
+\section{Right ideals and singular faces}\label{sec:ideal}
+
+\subsection{Signed Laurent polynomials}
+We now allow \emph{any} partition $\pi$ of $n$ and retain its blocks
+$I_a$. Let $B(j)=a$ on $I_a$. For every assignment
+$g:\{1,\ldots,n\}\to\{1,\ldots,m\}$ with $|g^{-1}(a)|=\pi_a$, define
+a $\Z$-linear map from $\Z[W]$ to $\Z[U_1^{\pm1},\ldots,U_m^{\pm1}]$ by
+\begin{equation}\label{eq:ideal}
+ R_g(\sigma,d)=\sgn(\sigma)\prod_i U_{g(i)}^{d_i},
+ \qquad K_\pi=\bigcap_g\ker R_g .
+\end{equation}
+For $x=(\sigma,d)$ and $v=(\tau,e)$, the product $xv$ sends input $i$
+to $\sigma\tau(i)$ with translation $e_i+d_{\tau(i)}$. Thus
+\begin{equation}\label{eq:covariance}
+ R_g(Fv)=\sgn(\tau)\left(\prod_i U_{g(i)}^{e_i}\right)
+                  R_{g\circ\tau^{-1}}(F)
+ \qquad(F\in\Z[W]).
+\end{equation}
+It follows that $K_\pi$ is a right ideal. On the left,
+$R_g(zF)=\sgn(z) R_g(F)$ for $z\in\Wf$. In particular $C_x$ and
+$\Cp{x}$ belong to every $K_\pi$ for $x\notin W^+$, by invariance at
+a finite left descent.
+
+Consider a real point $a'$ at level one. Write $a'_i=h_i+r'_i$ with
+$h_i\in\Z$ and $0\le r'_i<1$. Its stabilizer consists of all
+permutations $\tau$ preserving $r'_i$, each with its unique translation
+$e_i=h_{\tau(i)}-h_i$. These translations sum to zero. For $F$ fixed
+on the right by the stabilizer, \eqref{eq:covariance} gives
+\begin{equation}\label{eq:twist}
+ \widehat R_g(F):=\left(\prod_i U_{g(i)}^{h_i}\right)R_g(F)
+ =\sgn(\tau)\widehat R_{g\circ\tau^{-1}}(F).
+\end{equation}
+Indeed $h_i+e_i=h_{\tau(i)}$. If two inputs of the same residue are
+assigned to one block, their transposition leaves $g$ unchanged.
+Then $R_g(F)=0$, since the coefficient ring is torsion-free. The
+calculation takes place over $\Z$ even at coefficient prime two.
+
+\subsection{The two occurrences of the stabilizer}
+For $c\in\Z^n$ write $\Alt(c)=\det(X_j^{c_i})_{i,j=1}^n$.
+Fix $a\in p\overline A\cap\Z^n$ and its stabilizer $W_J$.
+Put $\Alt_a(F)=\sum_x f_x\Alt(x\cdot_p a)$ for $F=\sum_x f_x x$.
+
+\begin{lemma}[Singular transfer]\label{lem:transfer}
+Suppose $\pi_1\le p$ and $F$ is right invariant under $W_J$. Then
+\begin{equation}\label{eq:orbit}
+ \Alt_a(F)=|W_J|\sum_{y\in D_J} N_y(F)\Alt(y\cdot_p a).
+\end{equation}
+This alternant sum vanishes in every test \eqref{eq:test} exactly when
+$F\in K_\pi$. In particular, for $w\in D_J$,
+\begin{equation}\label{eq:transfer}
+ X_\pi\in V_{(\GL_n)_1}(T_p(w\cdot_p a-\dd))
+ \quad\Longleftrightarrow\quad \Cp{w}\notin K_\pi .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First group the sum by finite left cosets. Repeated coordinates give
+zero. Otherwise sorting the image into strictly decreasing order
+contributes exactly the finite sign in $N_y(F)$. For a fixed sorted
+image all $|W_J|$ elements carrying $a$ to it are left minimal by
+Lemma~\ref{lem:lift}. They belong to distinct finite left cosets,
+since the sorted image has trivial finite stabilizer. Right invariance
+makes all their $N$-coefficients equal. Taking the longest right
+representative for each image proves \eqref{eq:orbit}.
+
+For the second grouping write $a_i=ph_i+r_i$ with $0\le r_i<p$,
+and use the twist \eqref{eq:twist} for $a'=a/p$. For a fixed
+$x=(\sigma,d)$ let $l$ send input $i$ to the variable slot used for
+that input in the determinant. The row-to-slot permutation is then
+$l\sigma^{-1}$. Under \eqref{eq:test} the sum over $x$ for this fixed
+bijection $l$ is
+\begin{equation}\label{eq:fourier}
+ \sgn(l)\,\zeta^{\sum_i u_{l(i)}r_i}
+ \left(\prod_i t_{B(l(i))}^{r_i}\right)
+ \left.\widehat R_{B\circ l}(F)\right|_{U_j=t_j^p}.
+\end{equation}
+The integers $h_i$ in this expression retain the lifts of the residues,
+in particular when $a_1-a_n=p$.
+
+If two frequencies coincide inside a block, two columns are identical.
+Thus vanishing for all allowed tests is equivalent to vanishing for
+every $u\in(\Z/p\Z)^n$. Fourier inversion over $\C$, coefficient by
+coefficient in the $t_a$, separates the words
+$(r_{l^{-1}(1)},\ldots,r_{l^{-1}(n)})$. The bijections giving the same
+word as $l$ are exactly $l\tau$ for residue-preserving $\tau$.
+The monomial of residual powers in \eqref{eq:fourier} is unchanged.
+By \eqref{eq:twist} applied to $\tau^{-1}$ the change of sign of $l$
+is matched by the change of sign of the twisted polynomial. Therefore
+the coefficient of the word is $|W_J|$ times the contribution of a
+single bijection, with its Fourier character removed.
+
+This second factor $|W_J|$ is nonzero over $\C$, including when
+$p\mid |W_J|$. Every assignment is $B\circ l$ for some $l$, and
+$U_a\mapsto t_a^p$ is injective on Laurent polynomials. Thus all
+coefficients vanish if and only if every $R_g(F)$ vanishes.
+
+For $F=\Cp{w}$ right invariance follows from the descents in $J$.
+Equations \eqref{eq:char} and \eqref{eq:orbit} give
+\[
+ \Alt_a(\Cp{w})=|W_J|\Alt(\dd)\,\ch T_p(w\cdot_p a-\dd).
+\]
+The Vandermonde determinant $\Alt(\dd)$ is nonzero as a polynomial
+under every allowed test, by distinctness within blocks and independence
+of the scales across blocks. Proposition~\ref{prop:detect} proves
+\eqref{eq:transfer}.
+\end{proof}
+
+\section{Noncancellation at an auxiliary prime}\label{sec:lower}
+
+The maps $R_g$ involve signs. To recover individual terms of a positive
+sum in $K_\pi$ we compare all terms at a common regular point, after
+choosing a prime at which every block size is allowed.
+
+\begin{lemma}\label{lem:nocancel}
+For any partition $\pi$ of $n$ and any finitely supported family of
+nonnegative integers $(a_x)$,
+\[
+ \sum_x a_x C_x\in K_\pi
+ \quad\Longleftrightarrow\quad
+ C_x\in K_\pi\text{ for every }x\text{ with }a_x>0 .
+\]
+The same holds with $\Cp{x}$ in place of $C_x$. Moreover, for $x\in W^+$,
+\begin{equation}\label{eq:lower}
+ \pi\unlhd\rho_x\quad\Longrightarrow\quad C_x\notin K_\pi .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Remove indices outside $W^+$, whose elements already lie in the ideal.
+Choose a single prime $q>n+1$ large enough that $C_x^{(q)}=C_x$ on
+the remaining finite list. At level $q$ the base point $\dd$ is regular
+with trivial stabilizer, and $\pi_1\le n<q$. Apply
+Lemma~\ref{lem:transfer} at $q$ to $F=\sum_x a_x C_x$. By linearity
+of \eqref{eq:orbit} and the character formula, the alternant is
+$\Alt(\dd)$ times the character of
+\[
+ M_q=\bigoplus_x T_q(x\bullet_q0)^{\oplus a_x}.
+\]
+Proposition~\ref{prop:detect} says that vanishing of all tests on this
+character is equivalent to freeness of each summand. Applying the same
+criterion separately proves the first assertion. Expand the modular
+elements in the ordinary basis by \eqref{eq:positive}. The first
+assertion applied to the full sum, and then to each expansion, gives
+the second.
+
+For \eqref{eq:lower} use the single index $x$, taking $q$ also large
+enough for \eqref{eq:known}. Since $(x\cdot_q\dd)/q$ lies in $xA$, the
+orbit label there is $\rho_x$. If $\pi\unlhd\rho_x$, then $X_\pi$
+lies in the support by \eqref{eq:known}. The transfer at $q$ gives
+$C_x=C_x^{(q)}\notin K_\pi$.
+\end{proof}
+
+Only integer group-algebra elements have been compared across primes.
+In particular the lemma requires neither a lift of a modular tilting
+module to another characteristic nor a uniform bound for an infinite
+family of canonical basis elements.
+
+\section{A prefix from a union of chains}\label{sec:prefix}
+
+For the upper bound we use a real face in the spirit of
+\cite[\S\S4--5]{Har}. We only need to realize the obstruction from
+one failed inequality. This makes it possible to specify the face by
+an explicit interpolation between selected indices.
+
+\begin{lemma}\label{lem:prefix}
+Let $w\in W^+$ and $z\in wA$. Suppose $u_1<\cdots<u_r$ are indices
+covered by $j$ disjoint chains at spacing one, where $r>j\ge1$.
+There are a factorization $w=xv$ with $x\in W^+$ and
+$\ell(w)=\ell(x)+\ell(v)$, and a point $y\in\overline A$, such that
+\begin{enumerate}
+\item every simple generator of $\Stab_W(y)$ is a right descent of $x$,
+\item some $r$ coordinates of $y$ lie in at most $j$ classes modulo $\Z$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Among any $j+1$ successive selected indices two lie in the same chain.
+Monotonicity and iteration in steps of $j$ give
+\begin{equation}\label{eq:spacing}
+ z_{u_i}-z_{u_{i+j}}\ge1,\qquad
+ z_{u_i}-z_{u_t}\ge\left\lfloor\frac{t-i}{j}\right\rfloor
+ \quad(i\le t),
+\end{equation}
+whenever the subscripts are defined. Set $f_{u_a}=a$. For an unselected
+index $i$ with exactly $a$ selected indices preceding it, set
+\[
+ f_i=a+\frac{r-a+i/(n+1)}{r+1}.
+\]
+This prescription covers both end gaps. The fraction lies strictly
+between zero and one. It increases within each gap and decreases from
+one gap to any later gap, since the change of $i/(n+1)$ is less than
+one. Hence $f_i$ increases strictly with $i$. Put $z'_i=-f_i/j$.
+The selected coordinates of this strictly decreasing tuple occupy $j$
+residue classes modulo $\Z$.
+
+We claim that for all $i<t$,
+\begin{equation}\label{eq:floor}
+ \left\lfloor z'_i-z'_t\right\rfloor
+ \le \left\lfloor z_i-z_t\right\rfloor .
+\end{equation}
+When the left side is positive, the interval $[f_i,f_t]$ contains an
+integer. Put $a=\lceil f_i\rceil$ and $b=\lfloor f_t\rfloor$.
+Then $1\le a\le b\le r$ and $i\le u_a\le u_b\le t$. We have
+\[
+ f_t-f_i<b-a+1.
+\]
+If an endpoint is selected, this follows from rounding the other
+endpoint. If neither is selected, the endpoints lie in different gaps,
+and the strict decrease of their fractional parts gives the inequality.
+Since $j$ is integral, \eqref{eq:spacing} now yields
+\[
+ \left\lfloor\frac{f_t-f_i}{j}\right\rfloor
+ \le\left\lfloor\frac{b-a}{j}\right\rfloor
+ \le\lfloor z_{u_a}-z_{u_b}\rfloor
+ \le\lfloor z_i-z_t\rfloor .
+\]
+The case of left side zero in \eqref{eq:floor} is immediate.
+
+Let $xA=A(z')$. The hyperplanes separating a dominant alcove from $A$
+are the positive integer levels of each difference up through its floor.
+By \eqref{eq:floor} the separating set of $xA$ is contained in that
+of $wA$. Alcove distance counts the symmetric difference of the two
+sets, so $\ell(x^{-1}w)=\ell(w)-\ell(x)$. Take $v=x^{-1}w$ and
+$y=x^{-1}z'$. Then $y\in\overline A$ and the coordinates of $z'$
+are permuted modulo $\Z$ under pullback to $y$. Finally,
+Lemma~\ref{lem:lift} at level one gives all the required descents.
+\end{proof}
+
+\begin{theorem}[Affine Hecke form]\label{thm:hecke}
+For every prime $p$, every $w\in W^+$ and every partition $\pi$ of
+$n$, with no restriction on $\pi_1$, one has
+\begin{equation}\label{eq:hecke}
+ \Cp{w}\notin K_\pi
+ \quad\Longleftrightarrow\quad C_w\notin K_\pi
+ \quad\Longleftrightarrow\quad \pi\unlhd\rho_w .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+If $\pi\unlhd\rho_w$, \eqref{eq:lower} gives nonvanishing for $C_w$.
+This element occurs with coefficient one in the ordinary expansion of
+$\Cp{w}$, so Lemma~\ref{lem:nocancel} gives nonvanishing for $\Cp{w}$.
+
+Otherwise take $z\in wA$ and choose $1\le j\le n$ for which
+\[
+ r=c_j(z,1)>\sum_{a=1}^m\min(j,\pi_a).
+\]
+The right side is at least $j$. Choose a maximizing set of $r$ indices
+and apply Lemma~\ref{lem:prefix}. For the resulting $w=xv$ and $y$,
+the element $\Cp{x}$ is fixed on the right by $\Stab_W(y)$. Mark the
+$r$ input labels at $y$ supplied by the lemma. By \eqref{eq:twist},
+an assignment $g$ with $R_g(\Cp{x})\ne0$ must separate all labels
+having equal residue. Hence block $a$ receives at most $\min(j,\pi_a)$
+marked labels. Summing contradicts the choice of $j$. This proves
+$\Cp{x}\in K_\pi$ without requiring any lattice point on the face of $y$.
+
+Write $v=t_1\cdots t_l$ reduced, with $t_i\in S$. The right ideal
+property gives
+\[
+ \Cp{x}(1+t_1)\cdots(1+t_l)\in K_\pi .
+\]
+By \eqref{eq:positive} this is a nonnegative sum of $p$-canonical
+elements. Its only standard term of length $\ell(w)$ is $w$, with
+coefficient one, since it must use $x$ and every letter of the suffix.
+Unitriangularity therefore gives $\Cp{w}$ with coefficient one.
+Lemma~\ref{lem:nocancel} puts $\Cp{w}$ in $K_\pi$, and the same lemma
+applied to its ordinary expansion puts $C_w$ there as well.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} for the matrix groups]
+Choose $a,w$ for $b=\lambda+\dd$ as in Lemma~\ref{lem:lift}, so
+$\rho_w=\rho(b,p)$. For each $\pi_1\le p$, combine
+\eqref{eq:transfer} with \eqref{eq:hecke}. This gives
+\eqref{eq:cap} for $\GL_n$. The closure order and $\rho(b,p)_1\le p$
+give \eqref{eq:main}. All $p$-nilpotent matrices are traceless, and
+the scalar-times-special-linear factorization identifies the conjugacy
+orbits of the two groups. The restriction argument of
+Section~\ref{sec:alcoves} now proves the result for $\SL_n$.
+\end{proof}
+
+\begin{corollary}\label{cor:cells}
+For $y,w\in W^+$, suppose the ordinary antispherical canonical element
+at $y$ occurs in the antispherical $p$-canonical element at $w$.
+Then $\rho_y\unlhd\rho_w$. The same inequality holds if the
+antispherical $p$-canonical element at $y$ occurs after multiplying
+the one at $w$ on the right by a $p$-canonical element.
+Thus antispherical right $p$-cells refine the partition by ordinary
+orbit labels.
+\end{corollary}
+
+\begin{proof}
+The antispherical projection kills basis elements outside $W^+$ by
+finite left descent. The remaining elements project to the corresponding
+antispherical bases. Nonzero positive graded coefficients remain nonzero
+at one. Take $\pi=\rho_y$. In the first case $C_y\notin K_\pi$ by
+Theorem~\ref{thm:hecke}, so the ordinary expansion and
+Lemma~\ref{lem:nocancel} imply $\Cp{w}\notin K_\pi$. In the second
+case $\Cp{y}\notin K_\pi$ makes the product lie outside $K_\pi$ by the
+same lemma. The right ideal property gives $\Cp{w}\notin K_\pi$.
+In either case \eqref{eq:hecke} gives the inequality. Mutual reachability
+by the multiplication relations forces equality of the labels.
+\end{proof}
+
+\section{Central quotients and products}\label{sec:groups}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+Take the central isogeny
+\[
+ f:\widetilde G=S\times\prod_i\SL_{n_i}\longrightarrow G
+\]
+obtained from the connected central torus and the simply connected
+cover of the derived group. Pullback preserves induced and Weyl modules
+by the identification of flag varieties and the pullback of their
+homogeneous line bundles. It preserves indecomposability by surjectivity
+on $k$-points. Thus the pullback of $T_p(\lambda)$ is the external
+product of a character of $S$ with the indecomposable tiltings of the
+pulled-back highest weights.
+
+We show that $df$ induces a homeomorphism on restricted cones of
+$k$-points. This needs care since $df$ need not be surjective on Lie
+algebras. Compose with the quotient $G\to G_{\mathrm{ad}}=
+\prod_i\PGL_{n_i}$. A restricted nilpotent class in $\mathfrak{pgl}_d$
+has a matrix representative $A$ satisfying $A^p=cI$. Its unique
+nilpotent lift is
+\[
+ Y=A-c^{1/p}I,\qquad Y^p=0,\quad \operatorname{tr}(Y)=0 .
+\]
+Indeed, changing $A$ by a scalar changes the subtracted root by precisely
+that scalar. For $X\in\Ncal_p(\mathfrak g)$ form the lifts $Y_i$ of
+its adjoint images. Then
+\[
+ X-df(0,(Y_i))\in\Lie Z(G)
+\]
+by the kernel of the adjoint quotient differential. This difference is
+central, so the two terms commute and its restricted $p$th power is
+zero. A diagonalizable group embeds in a torus, whose Lie algebra has
+no nonzero restricted nilpotent element. This applies to the
+scheme-theoretic center and also to $\ker f$. It proves both surjectivity
+and injectivity on the cones.
+
+For continuity of the inverse, take a linear section of matrices modulo
+scalars in each adjoint factor. On the restricted cone use this section
+followed by $A\mapsto A-((A^p)_{11})^{1/p}I$. Inverse Frobenius is
+continuous in the Zariski topology on $k$-points, as is seen by raising
+polynomial equations to the $p$th power. Composing with the adjoint
+map gives the inverse to $df$ on cones. Equivariance and surjectivity
+on group points therefore transport orbits and their closures.
+
+For the sum of the operators on an external tensor product, one free
+factor suffices for freeness by the substitution in
+Proposition~\ref{prop:detect}. If every factor is nonfree, choose a
+short Jordan block in each. Their tensor product is a direct summand
+for the sum operator, of dimension prime to $p$. It cannot be a summand
+of a free module over $k[D]/(D^p)$. The torus contributes just the
+origin. Rank detection thus gives the product of the stated closures
+on $\widetilde G$, and the homeomorphism gives the required formula
+on $G$.
+\end{proof}
+
+\section{Cancellation in characteristic three}\label{sec:example}
+
+Take $G=\GL_5$, $p=3$ and $\lambda=(3,2,1,0,0)$. Abbreviate this weight
+to $32100$, and similarly for the other weights below. The shifted tuple
+is $(7,5,3,1,0)$. The chains $(7,3,0)$ and $(5,1)$ cover it, while four
+entries in a chain would require span at least nine. Thus $s=(3,2)$
+and the support partition is $(2,2,1)$.
+
+For \eqref{eq:char} one may take
+\[
+ a=(4,4,3,3,2),\qquad J=\{s_1,s_3\},\qquad
+ w=s_0s_4s_1s_2s_3s_2s_0s_1 .
+\]
+The word is reduced, since the sum of the ten floors of the positive
+differences in $b/3$ is eight. Both the tensor and the Hecke calculations
+in Appendix~\ref{app:verification} give
+\[
+ \ch T_3(32100)=
+ \chi_{32100}+\chi_{22200}+\chi_{31110}+\chi_{21111}.
+\]
+The dimensions add to $280+50+70+5=405$.
+
+Consider the numerator at the three scaled cube roots followed by two
+independent variables. The first three exponents must have distinct
+residues for the corresponding three-row minor to survive. In all four
+shifted tuples the repeated residues are $0$ and $1$, so these must be
+the residues left for the last two slots. Fix their order to be $0,1$.
+Record their exponents $3a_0,3a_1+1$ by $Y^{a_0}Z^{a_1}$. For slot
+residue word $01201$ the signed polynomials are as follows.
+\[
+\begin{array}{ccl}
+ \text{Weight}&\text{Shifted tuple}&\text{Contribution}\\ \hline
+ 32100 &(7,5,3,1,0)&-(Y-1)(Z^2-1)\\
+ 22200 &(6,5,4,1,0)& (Y^2-1)(Z-1)\\
+ 31110 &(7,4,3,2,0)& (Y-1)(Z^2-Z)\\
+ 21111 &(6,4,3,2,1)&-(Y^2-Y)(Z-1)
+\end{array}
+\]
+For example, in the first row choosing $0,1$ for the last two slots
+leaves $3,7,5$ in residue order. The permutation $(3,1,2,5,4)$ of the
+original indices has sign $-1$. Exchanging either chosen exponent with
+the other of its residue reverses the sign and gives the two factors.
+The same rule gives the remaining rows. The first and third rows sum
+to $-(Y-1)(Z-1)$, the other two to its negative. The sum of all five
+levels is fixed, so $a_0,a_1$ also determine the first block's level
+sum. Permuting the slots within the first block or interchanging the
+last two only changes the common sign. This proves vanishing for both
+$(3,1,1)$ and $(3,2)$.
+
+For $(3,2)$ the top alternant alone has 48 nonzero coefficients indexed
+by a residue word and block level sums. The full numerator has none.
+For $(2,2,1)$ the full numerator has 160. Direct computation of the
+Jordan types on the tilting module gives the following comparison,
+where superscripts are block multiplicities.
+\[
+\begin{array}{ccc}
+ \text{Type on }k^5 & \text{Type on }T_3(32100) &
+ X_\pi\in V_{G_1}(T_3(32100))\\ \hline
+ (3,2)       &3^{135}              &\text{no}\\
+ (3,1,1)     &3^{135}              &\text{no}\\
+ (2,2,1)     &3^{111}2^{24}1^{24} &\text{yes}\\
+ (2,1,1,1)   &3^{63}2^{72}1^{72}  &\text{yes}\\
+ (1,1,1,1,1) &1^{405}             &\text{yes}
+\end{array}
+\]
+
+\appendix
+\section{Finite verification}\label{app:verification}
+
+The accompanying program \texttt{verify.py} uses integer arithmetic,
+rational numbers and prime fields. From its directory run
+\begin{center}
+ \texttt{OMP\_NUM\_THREADS=1 python3 -IB -W error verify.py}
+\end{center}
+with Python 3.8 or later. It requires only the standard library. All
+claims for unbounded rank and weight are proved in the preceding sections.
+The checks here concern finite samples and the conventions in the proof.
+
+\subsection{Ranges and independent character calculations}
+Normalize the highest weight by $\lambda_n=0$ and call $\lambda_1$ its
+width. For each listed prime the direct computation includes every
+normalized weight through width $d$ and every Jordan type $\pi$ with
+$\pi_1\le p$. Let $B_L=\{x\in W\mid\ell(x)\le L\}$.
+One reduced expression per element and all its subexpressions are used.
+The final column counts comparisons of the direct and Hecke characters,
+including maximal lifts outside the ball through length 13.
+\[
+\begin{array}{ccccrrr}
+ \text{Type}&p&d&L&|B_L|&\text{Direct}&\text{Compared}\\ \hline
+ A_2&2,3   &6&9&  136& 56&56\\
+ A_3&2,3   &4&9&  589& 70&70\\
+ A_4&2,3,5 &3&8&1\,231&105&89\\
+ A_5&2,3,5 &2&7&1\,709& 63&43\\ \hline
+ &&&& &294&258
+\end{array}
+\]
+There are $1\,351$ direct Jordan comparisons. Of the 258 character
+comparisons, 58 are outside the balls, 245 have nonempty $J$ and 11
+have antispherical columns at one different from the ordinary ones.
+The 36 weights beyond the length cutoff for character comparisons
+are all at $p=2$, with 16 in $A_4$ and 20 in $A_5$. They retain their
+direct module tests. Within each ball the program also runs over every
+dominant $w$ and every compatible integral base
+$p\ge a_1\ge\cdots\ge a_n=0$, giving $1\,056$ prime, element and face
+tuples. The last coordinate fixes simultaneous translation.
+
+\subsection{Tensor products, forms and Jordan blocks}
+For column lengths $e_j$ of $\lambda$ the direct calculation starts with
+\[
+ M_\lambda=\bigotimes_j\bigwedge^{e_j}k^n .
+\]
+The orthonormal tensor basis of wedges gives the contravariant form for
+matrix transpose. On each dominant weight space of weight $\mu$ we
+intersect the kernels of all positive simple divided powers. A divided
+power of order $r$ makes the adjacent replacement in each choice of
+$r$ eligible wedge factors. These are the coefficients of the simple
+root subgroup actions. Since those subgroups generate the upper
+unipotent subgroup, the resulting space is
+$\Hom(\Delta_\mu,M_\lambda)$, where $\Delta_\mu$ is the Weyl module.
+
+The rank of the restricted form is the multiplicity of $T_p(\mu)$.
+Indeed, contravariance identifies the pairing with composition
+\[
+ \Hom(\Delta_\mu,M_\lambda)\times\Hom(M_\lambda,\nabla_\mu)
+ \longrightarrow \Hom(\Delta_\mu,\nabla_\mu)=k,
+\]
+where $\nabla_\mu$ is the induced module. For an indecomposable tilting
+summand $T$ giving a nonzero composition, the maps extend and lift to
+$T_p(\mu)\to T\to T_p(\mu)$. Use the inclusion of $\Delta_\mu$ with
+Weyl-filtered cokernel and the quotient onto $\nabla_\mu$ with
+good-filtered kernel, together with vanishing of extensions from
+Weyl-filtered to good-filtered modules. The composite is nonzero on
+the one-dimensional top weight and hence invertible by Fitting's lemma.
+Thus $T\simeq T_p(\mu)$, and each such summand contributes rank one.
+The implementation computes $1\,029$ pairing ranks. Pieri's rule gives
+the Weyl expansion of $M_\lambda$. Subtracting the lower tiltings in
+increasing dominance order recovers the character of the top one.
+Full columns are handled by determinant twists.
+
+For a separate check, start with the integral highest vector of norm
+one and apply negative simple divided powers, retaining integral lifts
+of vectors independent modulo $p$. This cyclic lattice is the image of
+the integral Weyl module. The highest-weight map is injective over
+$\mathbb Q$ and remains injective modulo $p$ by the top Weyl inclusion
+in the tilting summand of weight $\lambda$. The selected lifts therefore
+form local bases over $\Z_{(p)}$. Interlacing branching checks every
+weight multiplicity. On dominant weight spaces the valuation of the
+Gram determinant sums the valuations of the elementary divisors,
+hence gives the multiplicity in the sum of the positive Jantzen layers.
+The comparison character from the Jantzen sum formula \cite[II.8]{Jan}
+is
+\[
+ \sum_{i<t}\ \sum_{0<mp<b_i-b_t}
+ v_p(mp)\,\chi_{s_{it,mp}(b)-\dd}.
+\]
+The reflection replaces $(b_i,b_t)$ by $(b_t+mp,b_i-mp)$.
+Sorting the shifted tuple supplies the sign, with repeated entries giving
+zero. Of $1\,029$ valuations, 435 are positive. This checks the sum
+of the layers and leaves the individual layers undetermined.
+
+Independently, the program forms $X_\pi$ on the wedge bases by adjacent
+replacements within blocks. If $r_i$ is the rank of its $i$th power,
+the number of blocks of length $i$ is $r_{i-1}-2r_i+r_{i+1}$, with
+$r_p=r_{p+1}=0$. Tensor products use the matrices
+$J_a\otimes1+1\otimes J_b$ of pairs of Jordan blocks over $\mathbb F_p$.
+Subtracting the lower summands recovers Jordan multiplicities on the
+individual tiltings. The test for a short block is compared with
+\eqref{eq:cap}, the full signed numerator array, and the value at the
+centered tuples computed modulo the cyclotomic polynomial $\Phi_{2p}$.
+Replacing each shifted exponent $r+ph$ by $r+11h$ also checks preservation
+of the formal array with unchanged residue labels. This last test makes
+no assertion about transporting modules between fields.
+
+\subsection{The Hecke calculation by local intersection forms}
+We give details of the second character calculation to specify where
+integrality enters. Use complex affine flags of type~A with a torus
+including loop rotation. Each word involves only finite-dimensional
+varieties. We use the local intersection-form description of parity
+multiplicities \cite[\S3.2]{JMW}.
+
+Fix a reduced word of length $m$ with Bott--Samelson variety $Z$. At
+an endpoint $x$, consider the fibre over the fixed point. If the last
+letter is $s$, this fibre identifies with the inverse image under the
+preceding map of the projective line joining $x$ to $xs$. Let $u,v$
+be these two elements in increasing order of length. The closed part
+is the previous fibre at $u$. The open part is the product of the
+previous fibre at $v$ with an affine line, by the action of the root
+subgroup on the open cell of the line. The long exact sequence with
+compact supports therefore gives free even integral cohomology
+inductively, starting with the empty word.
+
+One obtains an equivariant basis with global lifts as follows. Retain
+the lifts for the closed part. For each lift at $v$, multiply by the
+pullback from the preceding endpoint flag of the class with value
+$u\omega_s-z\omega_s$ at the fixed point $z$, where $\omega_s$ is the
+fundamental weight at $s$. On the projective line this class vanishes
+at $u$ and equals the tangent Euler class at $v$. It is the class of
+the open fixed point relative to the closed point. On the product over
+the affine line it gives the compactly supported generator, increasing
+half-degree by one. Thus the new lifts give a basis of the open
+contribution, while the retained lifts restrict to a basis on the
+closed part. A covering torus may be used for fundamental weights.
+Only their root-lattice differences enter the calculations.
+
+Let $E$ be the matrix of restrictions with rows indexed by fixed
+galleries $\gamma$ ending at $x$ and columns by this basis. For partial
+endpoints $x_i$ and letters $s_i$, put
+\[
+ e_\gamma=\prod_i(-x_i\alpha_{s_i}).
+\]
+This is the tangent Euler class of $Z$ at $\gamma$. Let $e_x$ be the
+Euler class of the Schubert cell at $x$, given by the analogous product
+along the full gallery of a reduced expression for $x$. The local
+intersection matrix in the dual basis is
+\begin{equation}\label{eq:local}
+ E^{-1}\operatorname{diag}(e_\gamma/e_x)E^{-\mathsf t}.
+\end{equation}
+Indeed the rows of $E^{-1}$ express the dual homology classes in the
+localized fixed-point basis. In the inverse image of a normal slice,
+distinct fixed points have zero pairing and the self-pairing is the
+transverse Euler class. The unipotent subgroup parametrizing the cell
+gives the local product along the cell, so this transverse class is
+$e_\gamma/e_x$. Equivariant localization gives \eqref{eq:local}.
+
+For basis half-degrees $i,j$ the entry has degree $m-\ell(x)-i-j$ in
+root units. Only $i+j=m-\ell(x)$ contributes to the ordinary form.
+Those entries are integer constants. The implementation evaluates
+simple roots at one over $\mathbb Q$ before extracting these constants.
+Every real root has nonzero height, and the closed-before-open order
+makes the restriction matrix triangular with nonzero diagonal. The
+program verifies integrality before reduction modulo any prime.
+The rank for complementary degrees gives the multiplicity at shift
+$m-\ell(x)-2i$, with the opposite shift included when $i\ne j$.
+
+The stalk expansion is compared with multiplication of the factors
+$\underline H_{s_i}$. The program subtracts the shifted lower summands,
+checks the Kazhdan--Lusztig degree condition in characteristic zero,
+and checks graded change-of-basis positivity and descent invariance at
+one. Including additional lifts and dependencies, it treats $3\,837$
+words, $15\,363$ complementary degree pairs up to transpose and
+$25\,453$ matrix entries. There are 363 rank drops modulo two and 90
+modulo three. Among $10\,778$ prime-indexed calculations, 234 basis
+elements differ from the ordinary ones before projection. There are
+697 comparisons of dominant indices in ordinary expansions. Counts
+of forms and rank drops depend on the chosen reduced expressions.
+
+\subsection{Chains, right multiplication and Fourier multiplicities}
+For $3\le n\le6$ and each prime $p\le n$ the program exhausts adjacent
+shifted gaps in $\{1,\ldots,p\}$. Capping larger gaps at $p$ preserves
+all comparisons with the threshold $p$. For each of the $4\,170$
+tuples the program enumerates chain decompositions. Independently it
+maximizes coverage by intervals of diameter less than $p$. At the first
+remaining index the recursion either skips it or takes the longest
+such interval starting there. Extending an interval to that endpoint
+cannot lose covered indices, since subsequent intervals may be trimmed
+on the left. The increments in the resulting maxima are compared
+with the transpose of the chain partition. The check of \eqref{eq:floor}
+uses $296\,977$ feasible choices of selected indices and $j<r$.
+Feasibility follows from the first inequality of \eqref{eq:spacing} by
+putting every $j$th selected index in the same chain. Larger gaps only
+increase the right side of \eqref{eq:floor}.
+
+In the balls, \eqref{eq:hecke} is checked on dominant indices for every
+partition, including those with $\pi_1>p$, for $3\,209$ tests. At
+dominant indices strictly inside the length bound the program checks
+\eqref{eq:covariance} for every simple reflection and partition
+($11\,822$ comparisons). It expands the antispherical products with
+$1+s$ at one and checks Corollary~\ref{cor:cells} on $1\,574$ nonzero
+terms counted with their source and generator.
+
+For the $6\,996$ Fourier comparisons, the program separately assembles
+the Weyl determinants and the signed level sums from affine
+permutations. It compares the full normalized arrays indexed by slot
+residue words and block level sums. For every nonzero key it requires
+agreement of the signed contributions and counts them individually.
+With $m_r=\#\{i\mid a_i\equiv r\pmod p\}$, the required count per key is
+\[
+                    |W_J|=\prod_{r=0}^{p-1}m_r! .
+\]
+Thus losing even one of several equal contributions is detected.
+Of these comparisons, $6\,535$ have nontrivial stabilizer and 521
+have stabilizer order divisible by $p$. In all there are $1\,610\,490$
+nonzero keys and $5\,100\,766$ contributions. A negative control takes
+$p=2$, $a=(2,0)$, $\pi=(1,1)$ and $F=1+s_0$. It deletes one of the two
+assignments and requires the multiplicity test to reject the result.
+This control is separate from the enumerated cases. The program also
+compares the rows of the range table and the complete set of counters
+against their stated values before reporting success.
+
+\section*{Author contributions and AI disclosure}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\clearpage
+\begin{thebibliography}{99}
+\small
+
+\bibitem{AH}
+P.~N. Achar and W.~Hardesty,
+\emph{Silting complexes of coherent sheaves and the Humphreys conjecture},
+Duke Math. J. \textbf{173} (2024), no.~12, 2397--2445.
+\doi{10.1215/00127094-2023-0060}.
+
+\bibitem{AHR}
+P.~N. Achar, W.~Hardesty and S.~Riche,
+\emph{On the Humphreys conjecture on support varieties of tilting modules},
+Transformation Groups \textbf{24} (2019), no.~3, 597--657.
+\doi{10.1007/s00031-019-09513-y}. \arxiv{1707.07740}.
+
+\bibitem{AR}
+P.~N. Achar and S.~Riche,
+\emph{Tilting modules for reductive algebraic groups: characters and
+support varieties}, in Proceedings of the International Congress of
+Mathematicians 2026, vol.~3, Invited Lectures (Sections 1--4),
+SIAM, 2026, 133--152. \doi{10.1137/25M1805242}.
+
+\bibitem{Coo}
+B.~J. Cooper,
+\emph{On the support varieties of tilting modules},
+J. Pure Appl. Algebra \textbf{214} (2010), no.~11, 1907--1921.
+\doi{10.1016/j.jpaa.2009.12.003}.
+
+\bibitem{FP}
+E.~M. Friedlander and B.~J. Parshall,
+\emph{Support varieties for restricted Lie algebras},
+Invent. Math. \textbf{86} (1986), no.~3, 553--562.
+\doi{10.1007/BF01389268}.
+
+\bibitem{Har}
+W.~D. Hardesty,
+\emph{On support varieties and the Humphreys conjecture in type~A},
+Adv. Math. \textbf{329} (2018), 392--421.
+\doi{10.1016/j.aim.2018.01.023}. Numbering follows \arxiv{1507.00970v2}.
+
+\bibitem{Hum}
+J.~E. Humphreys,
+\emph{Comparing modular representations of semisimple groups and their
+Lie algebras}, in Modular Interfaces (Riverside, CA, 1995),
+AMS/IP Stud. Adv. Math. \textbf{4}, American Mathematical Society,
+Providence, RI, 1997, 69--80. \doi{10.1090/amsip/004/05}.
+
+\bibitem{Jan}
+J.~C. Jantzen,
+\emph{Representations of Algebraic Groups}, 2nd ed.,
+Mathematical Surveys and Monographs \textbf{107},
+American Mathematical Society, Providence, RI, 2003.
+\doi{10.1090/surv/107}.
+
+\bibitem{JW}
+L.~T. Jensen and G.~Williamson,
+\emph{The $p$-canonical basis for Hecke algebras}, in Categorification
+and Higher Representation Theory, Contemp. Math. \textbf{683},
+American Mathematical Society, Providence, RI, 2017, 333--361.
+\doi{10.1090/conm/683/13719}.
+
+\bibitem{JMW}
+D.~Juteau, C.~Mautner and G.~Williamson,
+\emph{Parity sheaves}, J. Amer. Math. Soc. \textbf{27} (2014),
+no.~4, 1169--1212. \doi{10.1090/S0894-0347-2014-00804-3}.
+
+\bibitem{RW}
+S.~Riche and G.~Williamson,
+\emph{Smith--Treumann theory and the linkage principle},
+Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{136} (2022), 225--292.
+\doi{10.1007/s10240-022-00134-y}. \arxiv{2003.08522}.
+
+\bibitem{SFB}
+A.~Suslin, E.~M. Friedlander and C.~P. Bendel,
+\emph{Support varieties for infinitesimal group schemes},
+J. Amer. Math. Soc. \textbf{10} (1997), no.~3, 729--759.
+\doi{10.1090/S0894-0347-97-00239-7}.
+
+\bibitem{TangSupport}
+Q.~Tang, \emph{The Humphreys support conjecture},
+preprint, November 2026. \hexagon{2611.00364v2}.
+
+\bibitem{TangScheme}
+Q.~Tang, \emph{A proof of the scheme-theoretic Humphreys conjectures},
+preprint, November 2026. \hexagon{2611.00408v2}.
+
+\end{thebibliography}
+\end{document}

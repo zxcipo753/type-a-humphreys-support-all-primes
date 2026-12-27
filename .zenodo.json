@@ -1,0 +1,28 @@
+{
+  "title": "The Humphreys support conjecture in type A at every prime",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-28",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "We determine the self-extension support of every indecomposable tilting module for the first Frobenius kernel of a connected reductive group of type A in every prime characteristic, including two and all singular highest weights. The dense orbit is given factor by factor by the transpose of the chain partition of the shifted highest weight at spacing p. The proof uses signed Laurent polynomials on the affine Weyl group, Fourier inversion on singular faces and a real alcove construction. A standalone Python program checks finite examples by tensor products and local intersection forms.",
+  "keywords": [
+    "Humphreys conjecture",
+    "tilting modules",
+    "support varieties",
+    "Frobenius kernels",
+    "type A",
+    "affine Hecke algebras",
+    "p-canonical basis"
+  ],
+  "language": "eng",
+  "version": "1.0.0"
+}
